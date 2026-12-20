@@ -43,6 +43,7 @@ export default function Home() {
   const [error, setError] = useState('');
   const [liveLedger, setLiveLedger] = useState(null);
   const [copied, setCopied] = useState(false);
+  const [endpointOrigin, setEndpointOrigin] = useState('https://paytrace-command-center.vercel.app');
 
   async function loadData(initial = false) {
     if (!initial) setRefreshing(true);
@@ -65,7 +66,7 @@ export default function Home() {
       setRefreshing(false);
     }
   }
-  useEffect(() => { loadData(true); }, []);
+  useEffect(() => { loadData(true); setEndpointOrigin(window.location.origin); }, []);
 
   const byType = summary?.summary?.exceptions?.by_type || {};
   const types = Object.keys(byType).sort((a, b) => (byType[b].count || 0) - (byType[a].count || 0));
@@ -264,7 +265,7 @@ export default function Home() {
         {activeTab === 'Webhook events' && <>
           <div className="webhook-hero"><div className="webhook-hero-icon"><Icon name="shield" size={22}/></div><div><span className="surface-kicker">SECURE EVENT INGESTION</span><h2>Your gateway events, verified before they count.</h2><p>PayTrace validates every raw-body HMAC signature, enforces event identity and stores a deduplicated event ledger.</p></div><span className="secure-stamp"><Icon name="check" size={14}/> HMAC-SHA256</span></div>
           <div className="webhook-stats-grid"><StatCard icon="activity" tint="green" label="Verified events" value={number(verifiedEvents)} note="Signature-valid webhook events"/><StatCard icon="wallet" tint="violet" label="Captured payments" value={number(liveLedger?.payments?.captured || 0)} note="Capture events in payment ledger" /><StatCard icon="alert" tint="amber" label="Failed payments" value={number(liveLedger?.payments?.failed || 0)} note="Failed payment events" /><StatCard icon="layers" tint="blue" label="Refunds processed / failed" value={`${number(liveLedger?.refunds?.processed || 0)} / ${number(liveLedger?.refunds?.failed || 0)}`} note="Processed vs failed refund count" /></div>
-          <section className="surface endpoint-surface"><div className="surface-head"><div><span className="surface-kicker">PRODUCTION ENDPOINT</span><h3>Webhook destination</h3><p>Use this URL in the gateway dashboard or event emitter.</p></div><span className="endpoint-method">POST</span></div><div className="endpoint-copy"><code>{typeof window !== 'undefined' ? `${window.location.origin}/webhooks/payments` : 'https://pilgrim-paytrace.vercel.app/webhooks/payments'}</code><button onClick={copyEndpoint}><Icon name={copied ? 'check' : 'copy'} size={14}/>{copied ? 'Copied' : 'Copy endpoint'}</button></div></section>
+          <section className="surface endpoint-surface"><div className="surface-head"><div><span className="surface-kicker">PRODUCTION ENDPOINT</span><h3>Webhook destination</h3><p>Use this URL in the gateway dashboard or event emitter.</p></div><span className="endpoint-method">POST</span></div><div className="endpoint-copy"><code>{`${endpointOrigin}/webhooks/payments`}</code><button onClick={copyEndpoint}><Icon name={copied ? 'check' : 'copy'} size={14}/>{copied ? 'Copied' : 'Copy endpoint'}</button></div></section>
           <div className="webhook-detail-grid"><section className="surface controls-surface"><div className="surface-head"><div><span className="surface-kicker">BUILT-IN PROTECTIONS</span><h3>Integrity by design</h3><p>Events are not trusted merely because they arrive.</p></div></div><SecurityItem title="Raw-body HMAC validation" detail="The signature is verified against the exact request bytes."/><SecurityItem title="Timing-safe comparison" detail="Signature bytes are compared without early-exit timing leaks."/><SecurityItem title="Event identity enforcement" detail="The request header must match the event ID in the payload."/><SecurityItem title="Idempotent persistence" detail="A unique event key prevents duplicate deliveries from writing twice."/><SecurityItem title="Out-of-order protection" detail="Older event timestamps cannot overwrite a newer payment state."/></section>
             <section className="surface replay-surface"><div className="surface-head"><div><span className="surface-kicker">REPRODUCIBLE TEST</span><h3>Replay the supplied fixture</h3><p>Run the included emitter against your deployment.</p></div></div><pre><code>{`python3 scripts/webhook_emitter.py \\
   --url https://YOUR-DEPLOYMENT/webhooks/payments \\
