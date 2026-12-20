@@ -1,0 +1,74 @@
+{
+  "period": "November 2026",
+  "period_key": "2026-11",
+  "snapshot_cutoff": "2026-12-09T23:59:59+05:30",
+  "orders": {
+    "total": 5000,
+    "prepaid": 3354,
+    "cod": 1586,
+    "none": 60
+  },
+  "captures": {
+    "unique_payment_ids": 3363,
+    "capture_events_in_reference_file": 3372
+  },
+  "refunds": {
+    "total": 48,
+    "processed": 44,
+    "failed": 4
+  },
+  "cash_position": {
+    "currency": "INR",
+    "formula": "expected = received + in_transit + exceptions",
+    "gateway": {
+      "expected": "3569829.56",
+      "received": "3483490.98",
+      "in_transit": "0.00",
+      "exceptions": "86338.58",
+      "settlement_batches": 64,
+      "unallocated_bank_credit": "0.00"
+    },
+    "cod": {
+      "expected": "1797238.05",
+      "received": "1601229.15",
+      "in_transit": "185327.35",
+      "exceptions": "10681.55",
+      "remittance_batches": 124,
+      "unallocated_bank_credit": "0.00"
+    },
+    "total": {
+      "expected": "5367067.61",
+      "received": "5084720.13",
+      "in_transit": "185327.35",
+      "exceptions": "97020.13",
+      "difference": "0.00",
+      "reconciled": true
+    }
+  },
+  "exceptions": {
+    "count": 51,
+    "amount_total": "118600.98",
+    "by_type": {
+      "BANK_SETTLEMENT_SHORTFALL": {"count": 1, "amount": "250.00"},
+      "CAPTURE_AMOUNT_MISMATCH": {"count": 5, "amount": "650.00"},
+      "CAPTURE_NOT_IN_SETTLEMENT": {"count": 7, "amount": "6518.85"},
+      "CAPTURE_WITHOUT_STORE_ORDER": {"count": 6, "amount": "4293.00"},
+      "CHARGEBACK_LOST": {"count": 2, "amount": "1623.25"},
+      "CHARGEBACK_OPEN": {"count": 1, "amount": "1797.75"},
+      "COD_REMITTANCE_OVERDUE": {"count": 10, "amount": "10131.55"},
+      "COD_REMITTANCE_SHORT": {"count": 5, "amount": "550.00"},
+      "DUPLICATE_PAYMENT": {"count": 4, "amount": "6262.60"},
+      "ORDER_MARKED_PAID_WITHOUT_CAPTURE": {"count": 5, "amount": "4109.85"},
+      "REFUND_FAILED": {"count": 4, "amount": "2693.70"},
+      "SETTLEMENT_NOT_IN_BANK": {"count": 1, "amount": "79720.43"}
+    },
+    "cash_bridge_exception_amount": "97020.13"
+  },
+  "notes": [
+    "The Razorpay payments export is bounded by calendar-month UTC while the reporting month is evaluated in IST. Missing export records are reconstructed only from supplied month-specific webhook reference events.",
+    "COD remittance transit is based on the stated 10-day courier window and snapshot cutoff 2026-12-09.",
+    "Gateway payout net includes gateway fees, GST on fees, refunds and chargeback adjustments as represented in settlement rows.",
+    "Cash bridge exception totals are distinct from the full issue queue: duplicate charges, failed refunds and chargebacks are operational risk categories and may overlap other checks.",
+    "Exception amounts are rupee exposure estimates, not all realized losses."
+  ]
+}
