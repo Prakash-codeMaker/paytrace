@@ -1,26 +1,42 @@
-# PayTrace — final submission checklist
+# PayTrace — final assignment checklist
 
-**As of 20 December 2026**
+**Repository:** https://github.com/Prakash-codeMaker/paytrace  
+**Presentation:** https://paytrace-command-center.vercel.app  
+**Backend/API:** https://pilgrim-paytrace.vercel.app  
+**Recording:** https://files.catbox.moe/pyu2rq.mp4 (3:25)
 
-| Deliverable | Status | Evidence |
+## Submission items
+
+| Requirement | Status | Notes |
 |---|---|---|
-| Live frontend | READY | https://paytrace-command-center.vercel.app |
-| Backend/API | READY | https://pilgrim-paytrace.vercel.app |
-| Public code repository | IN PROGRESS | https://github.com/Prakash-codeMaker/paytrace |
-| Build log | READY | [BUILD_LOG.md](BUILD_LOG.md) |
-| Demo recording | READY | 3:25 MP4: https://files.catbox.moe/pyu2rq.mp4 |
-| Official portal submission | NOT SUBMITTED | Portal destination not supplied |
-| Private answer-key match | NOT VERIFIED | Official key not in provided archive |
-| Different real month | NOT VERIFIED | Synthetic January 2027 smoke test only |
+| Live link | READY | New PayTrace Command Center frontend |
+| Public code repository | READY | Source and documentation are committed to `main` |
+| Commit as you go | READY | Individual commits recorded for project source/docs |
+| 3–5 minute recording | READY | Real deployed-app walkthrough, 3:25 |
+| `BUILD_LOG.md` | READY | Contains verified implementation and deployment status |
+| Official portal submission | NOT SUBMITTED | Portal workflow/URL not supplied |
 
-## Engineering evidence
+## Assignment acceptance evidence
 
-- November dataset: 5,000 orders; 51 exception rows across 12 issue types.
-- Cash bridge: expected ₹5,367,067.61 = received ₹5,084,720.13 + in-transit ₹185,327.35 + cash exceptions ₹97,020.13; difference ₹0.00.
-- Python regression suite in the source package: 16/16 tests passed.
-- Webhook replay: 3,619 unique verified events; 120 duplicate deliveries deduplicated; forged event rejected with HTTP 401.
-- New frontend API proxies returned HTTP 200; invalid-signature webhook proxy returned HTTP 401.
+- November 2026 source dataset: 5,000 orders, 51 exception records, 12 issue types.
+- Cash bridge: expected ₹5,367,067.61 = received ₹5,084,720.13 + in-transit ₹185,327.35 + explained cash exceptions ₹97,020.13; difference ₹0.00.
+- Exception export: exact required columns `issue_type,order_id,payment_id,amount,explanation`.
+- Webhook replay: 3,619 distinct verified events; 120 duplicate deliveries deduplicated; forged signature rejected with HTTP 401; final ledger state matched fixture-derived expected counts.
+- Python regression tests: 16/16 passed in the prepared workspace with the original challenge data pack present.
+- Frontend root/API proxy endpoints returned HTTP 200; invalid-signature webhook proxy returned HTTP 401.
 
-## Important deployment distinction
+## Materials in this repository
 
-The production presentation site (v1.3.1) is a static HTML/CSS/JavaScript deployment with Vercel rewrites. The original backend (v1.2.1) remains the PostgreSQL-backed system of record. The Next.js source refresh (v1.3.0) has not been confirmed by a fresh production `next build`.
+- Next.js app and CSS, API routes and webhook handler.
+- Python Decimal reconciliation engine.
+- PostgreSQL migration.
+- Tests and webhook emitter.
+- `output/summary.json` and `output/exceptions.csv`.
+- Data dictionary and architecture/deployment/demo documentation.
+
+## Explicit limitations
+
+1. The full row-level challenge CSV/JSONL inputs are not duplicated in the public GitHub repo. Download the original assignment data pack and extract its files into `data/` before rerunning the full November dataset tests or full webhook emitter.
+2. Pilgrim's private answer key was not supplied. Official hidden-test output equivalence is not certified.
+3. No actual second-month interview dataset was supplied. Only the synthetic January 2027 smoke test was run.
+4. The v1.3.1 presentation is a static frontend deployment that proxies to the existing v1.2.1 PostgreSQL backend. A fresh Next.js v1.3.0 production build was not verified.
