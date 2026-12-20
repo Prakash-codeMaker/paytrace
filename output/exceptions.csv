@@ -1,0 +1,52 @@
+issue_type,order_id,payment_id,amount,explanation
+BANK_SETTLEMENT_SHORTFALL,,84124710,250.00,"Cashfree settlement UTR UTR919520984634 nets ₹23633.04, but the bank statement credits only ₹23383.04, leaving ₹250.00 unexplained."
+CAPTURE_AMOUNT_MISMATCH,PG100578,pay_wQ75QqRqp3UPEB,200.00,"The primary successful capture is ₹518.20, which is ₹200.00 below the store order total of ₹718.20."
+CAPTURE_AMOUNT_MISMATCH,PG100899,pay_XgMy97iRqejNAv,50.00,"The primary successful capture is ₹1094.95, which is ₹50.00 below the store order total of ₹1144.95."
+CAPTURE_AMOUNT_MISMATCH,PG102267,pay_stp83vjUb24swy,200.00,"The primary successful capture is ₹798.00, which is ₹200.00 below the store order total of ₹998.00."
+CAPTURE_AMOUNT_MISMATCH,PG104207,pay_9cLuWvzasfAPLe,150.00,"The primary successful capture is ₹178.20, which is ₹150.00 below the store order total of ₹328.20."
+CAPTURE_AMOUNT_MISMATCH,PG104690,4956225650,50.00,"The primary successful capture is ₹698.50, which is ₹50.00 below the store order total of ₹748.50."
+CAPTURE_NOT_IN_SETTLEMENT,PG100231,3889041823,1017.45,The successful capture of ₹1017.45 is not present in the gateway settlement report through 2026-12-09.
+CAPTURE_NOT_IN_SETTLEMENT,PG100579,pay_hwnQYMeXcZJwxB,958.40,The successful capture of ₹958.40 is not present in the gateway settlement report through 2026-12-09.
+CAPTURE_NOT_IN_SETTLEMENT,PG101424,pay_kSghNrLCKVs4S6,1199.00,The successful capture of ₹1199.00 is not present in the gateway settlement report through 2026-12-09.
+CAPTURE_NOT_IN_SETTLEMENT,PG101879,9131261832,549.00,The successful capture of ₹549.00 is not present in the gateway settlement report through 2026-12-09.
+CAPTURE_NOT_IN_SETTLEMENT,PG103482,pay_ieYje6XD4pm9Cu,898.00,The successful capture of ₹898.00 is not present in the gateway settlement report through 2026-12-09.
+CAPTURE_NOT_IN_SETTLEMENT,PG104059,pay_2N2bhMrvtEzbr5,799.00,The successful capture of ₹799.00 is not present in the gateway settlement report through 2026-12-09.
+CAPTURE_NOT_IN_SETTLEMENT,PG104827,7100124334,1098.00,The successful capture of ₹1098.00 is not present in the gateway settlement report through 2026-12-09.
+CAPTURE_WITHOUT_STORE_ORDER,PG914441,pay_CXph9AFMvSvTKw,499.00,"A successful razorpay capture of ₹499.00 references order PG914441, which is absent from the reporting-month store-order file."
+CAPTURE_WITHOUT_STORE_ORDER,PG940139,pay_NTQaxis3kcnGTm,899.00,"A successful razorpay capture of ₹899.00 references order PG940139, which is absent from the reporting-month store-order file."
+CAPTURE_WITHOUT_STORE_ORDER,PG941819,pay_RMwLqHeGLRyMDq,649.00,"A successful razorpay capture of ₹649.00 references order PG941819, which is absent from the reporting-month store-order file."
+CAPTURE_WITHOUT_STORE_ORDER,PG950081,pay_KsHhkpVJ2cyANK,499.00,"A successful razorpay capture of ₹499.00 references order PG950081, which is absent from the reporting-month store-order file."
+CAPTURE_WITHOUT_STORE_ORDER,PG953665,pay_5bvnNByBysqCRi,1098.00,"A successful razorpay capture of ₹1098.00 references order PG953665, which is absent from the reporting-month store-order file."
+CAPTURE_WITHOUT_STORE_ORDER,PG986829,pay_Lr9HXVJYqVwKiR,649.00,"A successful razorpay capture of ₹649.00 references order PG986829, which is absent from the reporting-month store-order file."
+CHARGEBACK_LOST,,pay_VGhdw7YVcG5SGG,1124.25,Chargeback disp_XM2TMgwWuD is lost (fraudulent); ₹1124.25 is at risk or has been debited from the gateway balance.
+CHARGEBACK_LOST,,pay_vGJfgEJehwGWat,499.00,Chargeback disp_EFUpbNwich is lost (credit_not_processed); ₹499.00 is at risk or has been debited from the gateway balance.
+CHARGEBACK_OPEN,,pay_67qA7pGveUThnS,1797.75,Chargeback disp_6STEu3KH9q is open (fraudulent); ₹1797.75 is at risk or has been debited from the gateway balance.
+COD_REMITTANCE_OVERDUE,PG100100,,498.00,COD order was delivered 29 days before the 2026-12-09 snapshot and has no courier remittance record; the expected ₹498.00 is overdue.
+COD_REMITTANCE_OVERDUE,PG100388,,1499.00,COD order was delivered 28 days before the 2026-12-09 snapshot and has no courier remittance record; the expected ₹1499.00 is overdue.
+COD_REMITTANCE_OVERDUE,PG101225,,2548.30,COD order was delivered 27 days before the 2026-12-09 snapshot and has no courier remittance record; the expected ₹2548.30 is overdue.
+COD_REMITTANCE_OVERDUE,PG102113,,385.75,COD order was delivered 17 days before the 2026-12-09 snapshot and has no courier remittance record; the expected ₹385.75 is overdue.
+COD_REMITTANCE_OVERDUE,PG102702,,958.40,COD order was delivered 19 days before the 2026-12-09 snapshot and has no courier remittance record; the expected ₹958.40 is overdue.
+COD_REMITTANCE_OVERDUE,PG103598,,1598.00,COD order was delivered 26 days before the 2026-12-09 snapshot and has no courier remittance record; the expected ₹1598.00 is overdue.
+COD_REMITTANCE_OVERDUE,PG104138,,559.20,COD order was delivered 18 days before the 2026-12-09 snapshot and has no courier remittance record; the expected ₹559.20 is overdue.
+COD_REMITTANCE_OVERDUE,PG104273,,678.30,COD order was delivered 36 days before the 2026-12-09 snapshot and has no courier remittance record; the expected ₹678.30 is overdue.
+COD_REMITTANCE_OVERDUE,PG104322,,528.20,COD order was delivered 25 days before the 2026-12-09 snapshot and has no courier remittance record; the expected ₹528.20 is overdue.
+COD_REMITTANCE_OVERDUE,PG104374,,878.40,COD order was delivered 22 days before the 2026-12-09 snapshot and has no courier remittance record; the expected ₹878.40 is overdue.
+COD_REMITTANCE_SHORT,PG101333,642491485961,150.00,Courier Bluedart collected ₹1348.50 but remitted ₹1198.50 for AWB 642491485961; ₹150.00 is short.
+COD_REMITTANCE_SHORT,PG102367,027679918244,100.00,Courier Bluedart collected ₹549.00 but remitted ₹449.00 for AWB 027679918244; ₹100.00 is short.
+COD_REMITTANCE_SHORT,PG103199,832420095410,100.00,Courier Bluedart collected ₹799.00 but remitted ₹699.00 for AWB 832420095410; ₹100.00 is short.
+COD_REMITTANCE_SHORT,PG103552,629772916169,100.00,Courier Delhivery collected ₹798.00 but remitted ₹698.00 for AWB 629772916169; ₹100.00 is short.
+COD_REMITTANCE_SHORT,PG104372,716892321711,100.00,Courier Delhivery collected ₹899.00 but remitted ₹799.00 for AWB 716892321711; ₹100.00 is short.
+DUPLICATE_PAYMENT,PG100986,6205587187,719.20,An additional successful capture of ₹719.20 exists for this order; ₹0.00 is matched to a processed refund and ₹719.20 remains exposed.
+DUPLICATE_PAYMENT,PG101955,3800960584,1198.50,An additional successful capture of ₹1198.50 exists for this order; ₹0.00 is matched to a processed refund and ₹1198.50 remains exposed.
+DUPLICATE_PAYMENT,PG102291,8607803914,2427.30,An additional successful capture of ₹2427.30 exists for this order; ₹0.00 is matched to a processed refund and ₹2427.30 remains exposed.
+DUPLICATE_PAYMENT,PG103813,pay_GGr4yY3pfPseKX,1917.60,An additional successful capture of ₹1917.60 exists for this order; ₹0.00 is matched to a processed refund and ₹1917.60 remains exposed.
+ORDER_MARKED_PAID_WITHOUT_CAPTURE,PG100439,pay_vBDpL3y2PGnYDg,1198.50,The store order is ₹1198.50 but Gateway attempts show no successful capture; do not treat the order as paid until a capture is evidenced.
+ORDER_MARKED_PAID_WITHOUT_CAPTURE,PG101724,7433112483,809.10,The store order is ₹809.10 but Gateway attempts show no successful capture; do not treat the order as paid until a capture is evidenced.
+ORDER_MARKED_PAID_WITHOUT_CAPTURE,PG102554,pay_kTaVQ2q4ST72Jm,460.75,The store order is ₹460.75 but Gateway attempts show no successful capture; do not treat the order as paid until a capture is evidenced.
+ORDER_MARKED_PAID_WITHOUT_CAPTURE,PG102851,pay_zrLaKBXvZ3xZxY,1278.40,The store order is ₹1278.40 but Gateway attempts show no successful capture; do not treat the order as paid until a capture is evidenced.
+ORDER_MARKED_PAID_WITHOUT_CAPTURE,PG104737,pay_8XvNpB8CR2Tsy2,363.10,The store order is ₹363.10 but Gateway attempts show no successful capture; do not treat the order as paid until a capture is evidenced.
+REFUND_FAILED,PG101554,pay_hJPJ8Va7zSTgHC,448.20,"Refund rfnd_uXdzDbns9XWt for payment pay_hJPJ8Va7zSTgHC is marked failed, so ₹448.20 has not been confirmed as returned to the customer."
+REFUND_FAILED,PG102478,pay_Fs9jQMFXLnCD7h,549.00,"Refund rfnd_fECDNc6adAdP for payment pay_Fs9jQMFXLnCD7h is marked failed, so ₹549.00 has not been confirmed as returned to the customer."
+REFUND_FAILED,PG104172,pay_axwTPCmaB5UKm8,498.00,"Refund rfnd_mwzgrjmE2YpT for payment pay_axwTPCmaB5UKm8 is marked failed, so ₹498.00 has not been confirmed as returned to the customer."
+REFUND_FAILED,PG104189,9639052986,1198.50,"Refund rfnd_sfGP2HF2pVsJ for payment 9639052986 is marked failed, so ₹1198.50 has not been confirmed as returned to the customer."
+SETTLEMENT_NOT_IN_BANK,,setl_t7rhN3EfRde7,79720.43,"Razorpay settlement setl_t7rhN3EfRde7 (UTR UTR231010945975) has net proceeds of ₹79720.43, but no matching bank credit appears through 2026-12-09."
