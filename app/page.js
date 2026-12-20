@@ -6,7 +6,7 @@ const money = value => new Intl.NumberFormat('en-IN', {
   style: 'currency', currency: 'INR', minimumFractionDigits: 2, maximumFractionDigits: 2
 }).format(Number(value || 0));
 const number = value => new Intl.NumberFormat('en-IN').format(Number(value || 0));
-const label = value => String(value || '').replaceAll('_', ' ').toLowerCase().replace(/\\b\\w/g, c => c.toUpperCase());
+const label = value => String(value || '').replaceAll('_', ' ').toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
 const dateTime = value => value ? new Date(value).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }) : '—';
 
 function Icon({ name, size = 18 }) {
