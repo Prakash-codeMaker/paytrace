@@ -1,98 +1,102 @@
-# BUILD_LOG.md — PayTrace / Pilgrim Project 02
+# BUILD_LOG.md — PayTrace / Pilgrim Project 02: Payment Reconciliation
 
 _Last updated: 20 December 2026 (Asia/Kolkata)._
 
-## Delivered system
+## 1. Delivered product
 
-PayTrace reconciles prepaid order payments, Razorpay/Cashfree settlement batches, COD courier remittances, bank credits, refunds and chargebacks. It generates the required exception CSV and a rupee-exact cash bridge. The application includes a PostgreSQL-backed Next.js API, HMAC-verified webhook receiver, reconciliation dashboard and responsive presentation frontend.
+PayTrace reconciles prepaid gateway captures and settlement batches, COD collections and courier remittances, bank credits, refunds and chargebacks. It creates the required five-column exception CSV and a rupee-exact cash bridge. The source includes a Python reconciliation engine, Next.js/React application, PostgreSQL schema and APIs, HMAC-protected webhook receiver, tests and documentation.
 
-## Production URLs
+## 2. Public repository and production URLs
 
-- Presentation frontend v1.3.1: https://paytrace-command-center.vercel.app
-- Existing Next.js/PostgreSQL backend v1.2.1: https://pilgrim-paytrace.vercel.app
-- 3:25 production demo recording: https://files.catbox.moe/pyu2rq.mp4
-- Exact static presentation frontend package: https://files.catbox.moe/cwqh98.gz
+- **Public code repository:** https://github.com/Prakash-codeMaker/paytrace
+- **Presentation frontend v1.3.1:** https://paytrace-command-center.vercel.app
+- **Existing Next.js/PostgreSQL backend v1.2.1:** https://pilgrim-paytrace.vercel.app
+- **Demo recording:** https://files.catbox.moe/pyu2rq.mp4 (3 minutes 25 seconds)
+- **Exact static presentation frontend package:** https://files.catbox.moe/cwqh98.gz
 
-The two deployments are deliberately separate. The v1.3.1 presentation is a static HTML/CSS/JavaScript deployment whose Vercel rewrites proxy `/api/*` and `/webhooks/payments` to the existing backend. It does not replace or redeploy the database-backed API. The Next.js v1.3.0 source refresh is provided in the submitted source archive; a successful fresh `next build` for that refresh was not confirmed.
+The repository is populated with incrementally committed source, migration, tests, output, data dictionary and documentation. The full row-level challenge CSV/JSONL input files are not duplicated in this public repository. They are fictional test inputs with customer-shaped fields; obtain the original Pilgrim challenge data pack and extract its files into `data/` as documented in `data/README.md`.
 
-## Supplied November 2026 dataset
+## 3. November 2026 reconciliation result
 
-- 5,000 store orders: 3,354 prepaid, 1,586 COD, 60 no-payment.
-- 48 refunds: 44 processed, 4 failed.
-- 51 exception rows across 12 issue types.
-- Required CSV columns: `issue_type,order_id,payment_id,amount,explanation`.
+- Orders: 5,000 — 3,354 prepaid, 1,586 COD, 60 no-payment.
+- Refunds: 48 — 44 processed, 4 failed.
+- Exception CSV: 51 records across 12 issue types.
+- Expected cash: **₹5,367,067.61**.
+- Received in bank: **₹5,084,720.13**.
+- In transit: **₹185,327.35**.
+- Explained cash exceptions: **₹97,020.13**.
+- Unexplained cash bridge difference: **₹0.00**.
 
-### Cash bridge
+`output/exceptions.csv` contains the exact required header: `issue_type,order_id,payment_id,amount,explanation`. The sum of exception-row amounts is ₹118,600.98; that is not a net cash-loss value because issue categories may overlap or describe customer/operational exposure.
 
-| Flow | Expected | Received | In transit | Cash exceptions |
-|---|---:|---:|---:|---:|
-| Razorpay + Cashfree | ₹35,69,829.56 | ₹34,83,490.98 | ₹0.00 | ₹86,338.58 |
-| COD | ₹17,97,238.05 | ₹16,01,229.15 | ₹1,85,327.35 | ₹10,681.55 |
-| **Total** | **₹53,67,067.61** | **₹50,84,720.13** | **₹1,85,327.35** | **₹97,020.13** |
+## 4. Webhook verification
 
-The bridge ties: expected = received + in-transit + explained cash exceptions; difference **₹0.00**. Exception-row exposure totals ₹118,600.98 and is not a net cash-loss number because some categories overlap or represent customer/operational risk.
+Production replay of the supplied fixture verified:
 
-## Webhook production replay
+- 3,619 distinct event IDs stored and signature-valid.
+- 3,372 payment captures, 199 failed payments, 44 processed refunds and 4 failed refunds.
+- 120 deliberate duplicate deliveries acknowledged without duplicate event writes.
+- One deliberately forged delivery rejected with HTTP 401.
+- The resulting payment/refund ledger matched the independently computed fixture state.
+- An intentionally invalid-signature request through the new frontend's webhook proxy also returned HTTP 401.
 
-- 3,619 distinct event IDs stored and signature-verified.
-- Payment states: 3,372 captured, 199 failed.
-- Refund states: 44 processed, 4 failed.
-- 120 extra duplicate deliveries were acknowledged without duplicate event writes.
-- One forged signature was rejected with HTTP 401.
-- Independently computed expected fixture state matched the production payment/refund ledger.
-- A further deliberately invalid-signature request through the new presentation domain also returned HTTP 401.
+Capture/refund webhooks prove gateway activity; they do not prove bank credit. The cash bridge remains based on settlement, courier remittance and bank-statement evidence.
 
-Webhook captures/refunds are evidence of gateway activity, not proof of bank credit. Cash bridge recognition remains tied to settlement, courier remittance and bank-statement evidence.
+## 5. Test/build evidence
 
-## Tests and endpoint checks
-
-- Python regression suite in the v1.3.0 source package: 16/16 passed.
-- Python compilation and JavaScript/JSX syntax checks passed in the source validation session.
+- Python regression suite: **16/16 passed** in the prepared project workspace with the original challenge input pack available.
+- Python compilation and JavaScript/JSX transpile checks passed.
 - Presentation root `/`: HTTP 200.
 - Proxied `/api/summary`, `/api/exceptions`, `/api/live-ledger`: HTTP 200.
-- Proxied `/webhooks/payments` with an invalid signature: HTTP 401, `Invalid HMAC signature`.
-- New-month coverage: synthetic January 2027 smoke test passed.
+- Proxied `/webhooks/payments` with invalid signature: HTTP 401, `Invalid HMAC signature`.
+- Synthetic January 2027 dynamic-month smoke test passed.
 
-## Requirement assessment
+**Build caveat:** a new Next.js production `next build` for the v1.3.0 source refresh has not been confirmed. The v1.3.1 presentation frontend is a separate static Vercel deployment with rewrites and does not require a Next.js build. The existing backend v1.2.1 remains the system of record.
 
-| Requirement | Status |
-|---|---|
-| Supplied 5,000-order month | PASS |
-| Gateway and COD reconciliation | PASS on supplied dataset |
-| Refund/chargeback handling | PASS on supplied dataset |
-| Exact exception CSV schema | PASS |
-| Cash bridge ties to the rupee | PASS |
-| Signed, idempotent webhook receiver | Production fixture replay passed |
-| Duplicate delivery handling | PASS |
-| Out-of-order state protection | Covered by implementation and replay |
-| New real month | NOT VERIFIED; only synthetic month test available |
-| Official private answer-key match | NOT VERIFIED; answer key was not supplied |
+## 6. Repository content
 
-## Local run
+The GitHub repository includes:
+- `app/page.js`, `app/layout.js`, `app/globals.css`;
+- API routes for summary, exceptions, live ledger and signed payment/refund webhooks;
+- `src/reconcile.py`, package metadata and SQL migration;
+- unit/integration-style tests, webhook fixture emitter and environment template;
+- output summary and the exact 51-row exceptions CSV;
+- data dictionary, architecture, deployment, demo and submission documentation.
 
-Requirements: Python 3.10+, Node.js 20+, npm and PostgreSQL for API routes.
+The complete row-level challenge fixture is intentionally excluded from the public repository; restore it from the supplied challenge data pack before rerunning the November dataset tests. No real credentials are committed.
+
+## 7. Requirement status
+
+| Requirement | Status | Evidence / caveat |
+|---|---|---|
+| Process the supplied ~5,000-order month | PASS | 5,000 November orders |
+| Razorpay/Cashfree reconciliation | PASS on supplied data | Capture, settlement net, fees/GST, refunds/disputes and bank matching |
+| COD reconciliation | PASS on supplied data | 10-day courier SLA, remittances and bank IMPS matching |
+| Refunds/chargebacks | PASS on supplied data | 48 refund rows and dispute states |
+| Required exception CSV schema | PASS | Exact five columns; 51 rows |
+| Cash bridge ties to rupee | PASS | Difference ₹0.00 |
+| Signed webhook security/idempotency | PASS on replay | 3,619 valid, duplicates deduped, forged event 401 |
+| Different real month | NOT VERIFIED | Synthetic January 2027 smoke test only |
+| Pilgrim private answer key | NOT VERIFIED | Not present in supplied challenge archive |
+| New Next.js production build | NOT VERIFIED | Presentation static frontend is deployed separately |
+| Official portal submission | NOT SUBMITTED | Portal URL/workflow not provided |
+
+## 8. Security and limitations
+
+- Challenge dataset and webhook fixture secret are test material. Rotate the signing secret before any real gateway integration.
+- No live merchant gateway credentials or actual bank/courier feeds are connected.
+- Authentication, RBAC, tenant isolation, reviewed data import, key rotation, alerting and production operational hardening remain future work.
+- Earlier build logs reported two dependency audit findings (one moderate, one high); a current remediation run has not been recorded.
+
+## 9. Local run
+
+After placing the original Pilgrim data exports into `data/`:
 
 ```bash
-python -m unittest discover -s tests -v
 python src/reconcile.py
+python -m unittest discover -s tests -v
 npm install
 cp .env.example .env.local
-# Set DATABASE_URL and WEBHOOK_SECRET in .env.local
+# Set DATABASE_URL and WEBHOOK_SECRET server-side.
 npm run dev
 ```
-
-For a different month, supply `--month YYYY-MM` and, where needed, `--snapshot-cutoff ISO-8601`; do not rewrite the engine.
-
-## Security and limitations
-
-- Challenge rows and webhook fixture secret are synthetic test material. Rotate the signing secret before any real gateway integration. Never commit real credentials.
-- No live merchant gateway OAuth/API credentials or real bank/courier feeds are connected.
-- Authentication, role-based access, multi-tenant isolation, reviewed file import, alerting and operational hardening remain future production work.
-- Earlier deployment build logs reported two dependency audit findings (one moderate, one high); remediation has not been verified here.
-- No private answer key or real second-month interview dataset was included in the challenge archive.
-
-## Submission state
-
-- Live frontend, backend/API, code source package, build log and 3:25 demonstration recording are prepared.
-- The GitHub repository is being populated with this source and documentation.
-- The official assessment portal has not been submitted because its submission URL/account workflow has not been provided.
