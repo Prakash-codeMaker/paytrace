@@ -1,0 +1,18 @@
+{
+  "name": "pilgrim-paytrace",
+  "version": "1.3.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "python -m unittest discover -s tests -v",
+    "test:reconcile": "python -m unittest tests.test_reconcile tests.test_dynamic_month -v"
+  },
+  "dependencies": {
+    "next": "15.5.31",
+    "pg": "8.16.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}
